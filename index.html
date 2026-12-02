@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BeWiser</title>
+<style>
+:root{--bg:#ffffff;--ink:#0b2545;--mut:#4f6482;--pri:#1556c0;--soft:#e4efff;--acc:#8cc8ff;--ok:#1f8a6a;--warn:#a8650f;--bad:#b23a48;--line:#cfdcf0;--surf:#f4f8ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#07142b;--ink:#eaf2ff;--mut:#9fb3d1;--pri:#7db4ff;--soft:#12284d;--acc:#8cc8ff;--ok:#5fd0aa;--warn:#e8b25c;--bad:#f08795;--line:#1f3a66;--surf:#0d1f3f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#07142b;--ink:#eaf2ff;--mut:#9fb3d1;--pri:#7db4ff;--soft:#12284d;--acc:#8cc8ff;--ok:#5fd0aa;--warn:#e8b25c;--bad:#f08795;--line:#1f3a66;--surf:#0d1f3f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+main{max-width:600px;margin:0 auto;padding:20px 18px 60px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:700;line-height:1.15;margin:0 0 10px}
+h1{font-size:2.3rem}h2{font-size:1.5rem}h3{font-size:1.1rem}
+p{margin:0 0 12px}.mut{color:var(--mut)}.sm{font-size:.88rem}
+section{border-top:1px solid var(--line);padding:18px 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:11px 16px;background:var(--pri);color:var(--bg);font-weight:600}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+button.ghost{background:transparent;color:var(--pri);border:1.5px solid var(--pri)}
+button.door{display:block;width:100%;text-align:left;margin:0 0 10px;background:var(--surf);color:var(--ink);border:1.5px solid var(--line);padding:14px}
+button.door b{display:block;font-family:Georgia,serif;font-size:1.1rem}
+button.door:hover{border-color:var(--pri)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.chip{background:transparent;color:var(--ink);border:1.5px solid var(--line);padding:8px 13px;border-radius:99px;font-weight:500}
+.chip.on{background:var(--pri);color:var(--bg);border-color:var(--pri)}
+label{display:block;font-weight:600;margin:14px 0 4px}
+input[type=text]{width:100%;box-sizing:border-box;font:inherit;padding:10px;border:1.5px solid var(--line);border-radius:8px;background:var(--surf);color:var(--ink)}
+input[type=range]{width:calc(100% - 44px);accent-color:var(--pri);vertical-align:middle}
+output,.val{display:inline-block;width:36px;text-align:right;font-weight:700}
+.bar{display:flex;height:22px;border-radius:4px;position:relative;margin:38px 0 8px;border:1px solid var(--line)}
+.bar i{display:block;height:100%}.z1{background:repeating-linear-gradient(45deg,var(--line),var(--line) 6px,var(--bg) 6px,var(--bg) 12px)}.z2{background:var(--soft)}
+.pin{position:absolute;top:-26px;transform:translateX(-50%);font-size:.75rem;font-weight:700;background:var(--acc);color:#0b2545;padding:2px 7px;border-radius:4px;white-space:nowrap}
+.pin::after{content:"";position:absolute;left:50%;top:100%;border:5px solid transparent;border-top-color:var(--acc);transform:translateX(-50%)}
+.ms{display:flex;justify-content:space-between;font-size:.74rem;color:var(--mut)}.ms .d{color:var(--ink);font-weight:700}
+.legend{display:flex;justify-content:space-between;font-size:.8rem;color:var(--mut);margin:2px 0 12px}
+.badge{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 9px;border-radius:99px;border:1.5px solid currentColor}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.info{color:var(--pri)}
+.verdict{font-family:Georgia,serif;font-size:1.9rem;font-weight:700;margin:6px 0}
+.stats{display:flex;gap:22px;flex-wrap:wrap;margin:10px 0}.stats b{display:block;font-family:Georgia,serif;font-size:1.5rem}
+ol.r{padding-left:20px;margin:0}ol.r li{margin-bottom:10px}
+.ph{display:flex;gap:10px}.ph figure{margin:0;flex:1}.ph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.note{font-size:.8rem;color:var(--mut);border-top:1px solid var(--line);padding-top:12px;margin-top:28px}
+select{width:100%;box-sizing:border-box;font:inherit;padding:10px;border:1.5px solid var(--line);border-radius:8px;background:var(--surf);color:var(--ink)}
+details{border:1.5px solid var(--line);border-radius:8px;margin:0 0 10px;background:var(--surf);overflow:hidden}summary{cursor:pointer;padding:12px 14px;font-weight:700}
+button.prod{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;background:transparent;color:var(--ink);border-radius:0;border-top:1px solid var(--line);font-weight:500;padding:10px 14px}button.prod:hover{background:var(--soft)}
+.tag{font-size:.8rem;color:var(--mut);white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){button{transition:background .15s,border-color .15s}}
+</style></head>
+<body><main id="app"></main>
+<script>
+const PR={
+hg:{n:'Hair growth and hair fall',w:12,from:8,kind:'v',presets:['Less hair fall','Thicker, fuller hair','Regrowth at the hairline']},
+dn:{n:'Dandruff and scalp care',w:6,from:3,kind:'v',presets:['Fewer flakes','Less itching','Calmer scalp']},
+hc:{n:'Hair texture and strength',w:6,from:3,kind:'v',presets:['Smoother, less frizzy hair','Less breakage','Shinier hair']},
+ac:{n:'Acne and bumps',w:8,from:4,kind:'v',presets:['Fewer breakouts','Smoother, less bumpy skin','Faster-healing spots']},
+ua:{n:'Underarm care',w:8,from:4,kind:'v',shv:1,presets:['Lighter underarms','Less irritation or odour']},
+pg:{n:'Pigmentation and tan',w:12,from:6,kind:'v',sun:1,presets:['Lighter, more even skin tone','Fade dark patches','Less tan']},
+dr:{n:'Dryness and hydration',w:6,from:3,kind:'v',presets:['Softer, smoother skin','Less flaking','Smoother heels']},
+sm:{n:'Stretch marks',w:12,from:8,kind:'v',presets:['Fainter stretch marks','Smoother, more elastic skin']},
+sp:{n:'Sun protection',w:8,from:4,kind:'f',sun:1,presets:['No new tan or sunburn','Skin tone stays even']},
+co:{n:'Skin glow and collagen',w:12,from:8,kind:'f',presets:['Plumper, hydrated skin','Fewer fine lines','Brighter, nourished skin']},
+en:{n:'Energy and immunity',w:12,from:8,kind:'f',slp:1,presets:['More energy','Fewer low-energy days','Feel healthier overall']},
+sl:{n:'Sleep and muscle recovery',w:6,from:3,kind:'f',slp:1,presets:['Better sleep','Fewer cramps and aches','Calmer evenings']},
+bn:{n:'Bones and joints',w:12,from:8,kind:'f',presets:['Stronger bones and joints','Less joint stiffness']},
+tl:{n:'Skin and scalp tools',w:6,from:3,kind:'v',presets:['Less puffiness','Healthier-looking scalp']}
+};
+const CATS=[['h','Hair'],['b','Body Care'],['f','Face'],['s','Sun Protection'],['n','Health & Fitness'],['w','Winter Care']];
+const PL=`Biotin Hair Gummies (30)|hg|499|h
+Biotin Hair Gummies (120)|hg|1299|h
+Hair Gummies for Post-Pregnancy Hair Fall (30)|hg|599|h
+Advanced Hair Growth Serum (25 ml)|hg|569|h
+Advanced Hair Growth Serum (30 ml)|hg|349|h
+Advanced Hair Growth Serum (50 ml)|hg|849|h
+Advanced Hair Growth Pack with Roll On (25 ml)|hg|849|h
+Folli Advanced+ Hair Growth Serum Roll On (25 ml)|hg|849|h
+Hair Growth Serum Spray (30 ml)|hg|699|h
+Stress-Induced Hair Loss Solution (kit of 2)|hg|1398|h
+Dandruff & Hairfall Kit (kit of 2)|dn|998|hw
+Anti-Dandruff & Hair Fall Kit|dn|998|hw
+1% ZPTO Anti-Dandruff Shampoo (200 ml)|dn|499|hw
+1% Ketoconazole Anti-Dandruff Shampoo (250 ml)|dn|499|hw
+Anti-Dandruff Serum (50 ml)|dn|349|h
+Keratin Shampoo for Hair Fall (200 ml)|hc|399|h
+Keratin Conditioner (200 ml)|hc|399|h
+Hair Strengthening Serum (100 ml)|hc|499|h
+Scalp Massager|tl|199|h
+1% Salicylic Ceramide Body Wash (250 ml)|ac|549|bw
+1% Salicylic Acid Body Wash (250 ml)|ac|329|b
+1% Salicylic Acid Body Wash (375 ml)|ac|399|b
+2.5% Benzoyl Peroxide Body Wash (250 ml)|ac|174|b
+Body Acne Pack|ac||b
+5% AHA BHA Exfoliating Body Wash (700 ml)|pg|699|b
+Triple Milk Deep Hydrating Body Wash (250 ml)|dr|549|bw
+10% Urea Body Lotion (300 ml)|dr|499|bw
+20% Urea Lotion (300 ml)|dr|599|bw
+5% Lactic Acid Body Lotion|dr||b
+10% Niacinamide Body Lotion|pg||b
+10% Magnesium Body Lotion (300 ml)|sl|499|bn
+10% AHA Body Scrub (200 g)|pg||b
+12% AHA Scrub (300 g)|pg||b
+7% Glycolic Acid Exfoliating Body Stick|pg||b
+6% AHA BHA Underarm Roll On, Flora (75 ml)|ua|499|b
+4% AHA BHA Underarm Roll On, Fragrance Free (75 ml)|ua|499|b
+4% AHA BHA Underarm Roll On, Flora (50 ml)|ua||b
+4% AHA BHA Underarm Roll On, Watermelon (50 ml)|ua||b
+Advanced Underarm Pigmentation Kit|ua|859|b
+Underarm Pigmentation Kit, No Fragrance|ua||b
+20% Urea Foot Roll On (75 ml)|dr|549|bw
+30% Urea Foot Roll On (50 ml)|dr|549|b
+Anti-Stretch Mark Serum Roll On (50 ml)|sm|599|b
+Pigmentation Repair Cream|pg||b
+Daily Hydration Kit|dr|899|bw
+Deep Moisturization Kit|dr|1148|bw
+Urea Skin & Heel Repair Kit|dr|749|bw
+Urea Heel & Skin Repair Kit (50 ml)|dr|968|b
+De-Tan Kit|pg|1178|b
+Ultra Light Sunscreen SPF50+ (50 ml)|sp|499|fs
+2% Salicylic Acid Face Wash (100 ml)|ac|232|f
+1% Salicylic Acid Face Wash, Foam-Based (120 ml)|ac|239|f
+2.5% Benzoyl Peroxide Face Wash (100 ml)|ac|199|f
+1% Peptide & Ceramide Moisturizer (50 g)|dr|374|f
+Hydrocolloid Acne Pimple Patch (24)|ac|299|f
+Ice Roller|tl|-1|f
+Collagen Builder Gummies (60)|co|499|fn
+Glutathione Gummies (60)|co|-1|fn
+Lightest Mineral Sunscreen SPF 50+ (50 ml)|sp|449|s
+De-Tan SPF 50+ Body Sunscreen Lotion (175 ml)|sp|549|bs
+Body Sunscreen Spray SPF 50 (100 ml)|sp|399|s
+Sun Care Duo for Face and Body (kit of 2)|sp|949|bs
+Summer Essentials Trio (kit of 3)|sp|999|s
+Daily Sun Shield Kit (kit of 2)|sp|839|s
+Calcium Gummies (30)|bn|231|n
+5-in-1 Magnesium Gummies with Glycinate & Vitamin D3 (60)|sl|899|n
+Multivitamin Gummies (60)|en|699|n`.split('\n').map((r,i)=>{const[n,p,pr,c]=r.split('|');return{i,n,p,pr:+pr||0,c}});
+const P=new Proxy({},{get:(_,k)=>PL[k]&&PR[PL[k].p]});
+const DK=String(PL.findIndex(x=>x.n==='Pigmentation Repair Cream'));
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const inCat=c=>PL.filter(x=>x.c.includes(c));
+const price=x=>x.pr>0?'₹'+x.pr:x.pr<0?'Sold out':'';
+const F0=e=>({entry:e,cat:'',p:'',goal:'',days:3,sev:6,wk:e==='existing'||e==='lapsed'?5:0,stop:'Nothing visible',measure:'Both'});
+const MS=['Baseline','Usage check','First signs','Midpoint','Verdict'];
+const S={scr:'home',f:{},c:null,t:null,q:0,ans:{},photos:[],res:null,err:''};
+const $=document.getElementById('app');
+const go=s=>{S.scr=s;S.err='';render();scrollTo(0,0)};
+const chips=(n,o,cur)=>`<div class="chips">${o.map(x=>{const[v,l]=Array.isArray(x)?x:[x,x];return `<button class="chip ${cur===v?'on':''}" data-a="set" data-n="${n}" data-v="${v}">${l}</button>`}).join('')}</div>`;
+const rng=(n,min,max,v,o)=>`<input type="range" min="${min}" max="${max}" value="${v}" aria-label="${({sev:'How bothered',wk:'Weeks',days:'Days per week',rating:'How bothered',sleep:'Hours of sleep'})[n]||n}" oninput="${o}.${n}=+this.value;this.nextElementSibling.textContent=this.value"><span class="val">${v}</span>`;
+const A={
+ door:d=>{S.f=F0(d.v);S.photos=[];S.c=null;S.t=null;S.ans={};S.q=0;go(d.v==='new'?'quiz':'goal')},
+ set:d=>{const c=d.n.startsWith('c.');const o=c?S.c:S.f;let v=d.v;if(v==='true')v=true;if(v==='false')v=false;o[c?d.n.slice(2):d.n]=v;render()},
+ ans:d=>{S.ans[S.q]=d.v;if(S.q<4){S.q++;render()}else go('qres')},
+ back:()=>{if(S.q>0){S.q--;render()}else go('home')},
+ home:()=>go('home'),
+ begin:()=>{S.f.cat=quizProduct();S.f.p='';go('goal')},
+ browse:()=>go('browse'),
+ tp:d=>{S.f=F0('just');S.f.p=d.v;S.f.cat=PL[d.v].c[0];S.photos=[];S.c=null;S.t=null;go('goal')},
+ cat:d=>{S.f.cat=d.v;S.f.p='';S.f.goal='';S.err='';render()},
+ prod:d=>{S.f.p=d.v;const q=P[d.v];if(!q||!q.presets.includes(S.f.goal))S.f.goal='';S.err='';render()},
+ start:()=>{const f=S.f;f.goal=(f.goal||'').trim();if(!f.p||!f.goal){S.err=!f.p?'Choose a category and a product first.':'Pick a goal above or write your own.';render();return}
+  S.t={entry:f.entry,p:f.p,goal:f.goal,measure:P[f.p].kind==='f'?'Rating':f.measure,base:f.sev,weeks:f.wk,days:f.days,stop:f.stop,checkins:[]};go('dash')},
+ wk:d=>{S.t.weeks=Math.max(0,Math.min(40,S.t.weeks+ +d.v));render()},
+ chk:()=>{S.c=S.c||{days:S.t.days,rating:S.t.base,sun:'Never',irr:false,shaved:false,other:false,sleep:7};go('chk')},
+ sub:()=>{S.res=analyse();S.t.checkins.push({w:S.t.weeks,...S.c});go('ver')},
+ dash:()=>go('dash'),
+ demo:()=>{S.f={entry:'existing',p:DK,cat:'b',goal:'Lighter, more even skin tone',measure:'Both',sev:7,wk:5,days:3,stop:'Nothing visible'};
+  S.t={entry:'existing',p:DK,cat:'b',goal:S.f.goal,measure:'Both',base:7,weeks:5,days:3,stop:'Nothing visible',checkins:[]};
+  S.c={days:2,rating:7,sun:'Never',irr:false,shaved:false,other:false,sleep:7};S.photos=[];go('dash')}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a])A[b.dataset.a](b.dataset)});
+function pick(el){const file=el.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{S.photos.push({w:S.scr==='goal'?S.f.wk:S.t.weeks,src:r.result});render()};r.readAsDataURL(file)}
+const QS=[
+ ['What do you want to improve?',[['h','Hair fall, dandruff or thin hair'],['b','Body acne, dryness, underarms or stretch marks'],['f','Face acne or skin barrier'],['s','Sun protection or tan'],['n','Energy, sleep, bones or glow'],['w','Very dry, flaky winter skin']]],
+ ['How long have you had this concern?',['Under 3 months','3 to 12 months','Over a year']],
+ ['How often are you in the sun without sunscreen?',['Rarely','Sometimes','Often']],
+ ['Are you pregnant, breastfeeding or on prescription medication?',[['yes','Yes'],['no','No']]],
+ ['Can you stay consistent for about 3 months?',['Yes','Probably','Not sure']]];
+function quizProduct(){return S.ans[0]||'h'}
+function render(){({home,quiz,qres,goal,dash,chk,ver,browse})[S.scr]()}
+function home(){$.innerHTML=`<h1>BeWiser</h1><p class="mut">Know if a product is really working for you, and why not if it isn’t. A fair trial for every Be Bodywise product.</p>
+<section><h3>Where are you today?</h3>
+<button class="door" data-a="door" data-v="new"><b>I’m thinking of starting</b>Take a 1-minute fit quiz and get a realistic plan.</button>
+<button class="door" data-a="door" data-v="just"><b>I just got my order</b>Set a goal and capture your day-0 baseline.</button>
+<button class="door" data-a="door" data-v="existing"><b>I’m already using it</b>Join mid-way. We’ll place you on the timeline.</button>
+<button class="door" data-a="door" data-v="lapsed"><b>I used it and stopped</b>Find out whether it had a fair chance.</button></section>
+<div class="row"><button data-a="browse">Browse all products</button><button class="ghost" data-a="demo">Load demo: Priya, week 5 of the cream</button></div>
+<p class="note">Concept prototype by a Fellowship applicant, not an official Mosaic product. Informational only, not medical advice. Photos stay in your browser and aren’t uploaded.</p>`}
+function quiz(){const[q,o]=QS[S.q];$.innerHTML=`<p class="mut sm">Question ${S.q+1} of 5</p><h2>${q}</h2>${chips('x',o,null).replace(/data-a="set" data-n="x"/g,'data-a="ans"')}<div class="row"><button class="ghost" data-a="back">Back</button></div>`}
+function qres(){const a=S.ans,c=quizProduct(),cn=CATS.find(x=>x[0]===c)[1],doc=a[3]==='yes',sunq=a[2]==='Often'&&'bfs'.includes(c),caution=sunq||a[4]==='Not sure';
+ $.innerHTML=`<h2>Your fit result</h2><div class="verdict ${doc?'bad':caution?'warn':'ok'}">${doc?'Talk to a doctor first':caution?'A fit, with caveats':'Good fit'}</div>
+<p>The <b>${cn}</b> range matches what you told us. Expect slow results: most products here need 6 to 12 weeks for a fair judgment. Next you’ll pick the exact product and see its timeline.</p>
+${doc?'<p>Because of pregnancy, breastfeeding or medication, check with a doctor before starting anything new.</p>':''}
+${sunq?'<p>Frequent sun without sunscreen can undo pigmentation progress. We’ll track this.</p>':''}
+${a[4]==='Not sure'?'<p>Consistency matters most here. We’ll make reminders gentle and forgiving.</p>':''}
+<div class="row"><button data-a="begin">Choose my product</button><button class="ghost" data-a="home">Start over</button></div>`}
+function browse(){$.innerHTML=`<h2>All products</h2><p class="mut sm">The Be Bodywise range by category. Tap a product to start a fair trial.</p>${CATS.map(([k,l])=>{const ps=inCat(k);return `<details><summary>${l} · ${ps.length}</summary>${ps.map(x=>`<button class="prod" data-a="tp" data-v="${x.i}"><span>${esc(x.n)}</span><span class="tag">${price(x)}</span></button>`).join('')}</details>`}).join('')}<div class="row"><button class="ghost" data-a="home">Back</button></div><p class="note">Names and prices as listed on bebodywise.com when this prototype was built. Prices and availability change.</p>`}
+function goal(){const f=S.f,p=P[f.p],ex=f.entry==='existing'||f.entry==='lapsed',ps=f.cat?inCat(f.cat):[];
+ $.innerHTML=`<h2>Set your goal</h2>
+<label>Category</label>${chips('cat',CATS,f.cat).replace(/data-a="set" data-n="cat"/g,'data-a="cat"')}
+${f.cat?`<label for="pp">Product</label><select id="pp" onchange="A.prod({v:this.value})"><option value="">Choose a product (${ps.length})</option>${ps.map(x=>`<option value="${x.i}"${String(x.i)===f.p?' selected':''}>${esc(x.n)}${price(x)?' · '+price(x):''}</option>`).join('')}</select>`:''}
+${p?`<label>What do you want to see?</label>${chips('goal',p.presets,f.goal)}<input type="text" placeholder="Or write it in your own words" value="${f.goal&&!p.presets.includes(f.goal)?esc(f.goal):''}" oninput="S.f.goal=this.value">
+<label>How will we measure it?</label>${p.kind==='f'?'<p class="sm mut">Felt benefits are tracked with a short weekly rating.</p>':chips('measure',['Photo','Rating','Both'],f.measure)}
+<label>${ex?'How bothered were you when you started? (best guess)':'How bothered are you today?'} (1 to 10)</label>${rng('sev',1,10,f.sev,'S.f')}
+${ex?`<label>${f.entry==='lapsed'?'Weeks you used it before stopping':'Weeks you’ve been using it'}</label>${rng('wk',1,40,f.wk,'S.f')}<label>Days per week you usually use it</label>${rng('days',0,7,f.days,'S.f')}`:''}
+${p.kind==='v'&&f.measure!=='Rating'?`<label>${ex?'Add today’s photo (your photo timeline starts here)':'Add a baseline photo'} <span class="mut sm">(optional)</span></label><input type="file" accept="image/*" onchange="pick(this)">${S.photos.length?'<p class="sm ok">Photo added ✓</p>':''}`:''}
+<label>What would make you stop?</label>${chips('stop',['Nothing visible','Irritation','Forgetting','Cost','Not sure'],f.stop)}
+<section><h3>Your realistic timeline</h3><p class="sm">First signs around week ${Math.round(p.w/3)}. Fair judgment from week ${p.from}. Full trial ${p.w} weeks. These ranges are configurable per product; confirm real values with Bodywise product and doctor guidance.</p>
+${ex?`<p class="sm"><span class="badge warn">Medium confidence</span> Your baseline is recalled, so the verdict will say so.</p>`:'<p class="sm"><span class="badge ok">High confidence</span> You’re starting with a true baseline.</p>'}</section>`:''}
+${S.err?`<p class="bad sm" role="alert">${S.err}</p>`:''}<div class="row"><button data-a="start">Start my Fair Trial</button><button class="ghost" data-a="home">Back</button></div>`}
+function dash(){const t=S.t,p=P[t.p],pc=Math.min(t.weeks/p.w,1)*100,fp=p.from/p.w*100,ex=t.entry==='existing'||t.entry==='lapsed';
+ const ms=[0,Math.max(1,Math.min(2,Math.round(p.w/6))),Math.round(p.w/3),Math.round(p.w*2/3),p.w],last=t.checkins[t.checkins.length-1];
+ const st=t.weeks<p.from?`Week ${t.weeks} of ${p.w}. Nothing visible yet is normal. Fair judgment starts at week ${p.from}.`:t.weeks<p.w?`Week ${t.weeks} of ${p.w}. You’re in the judgment window, so check-ins matter most now.`:`Week ${t.weeks}. You’ve completed a full trial. Time for an honest verdict.`;
+ $.innerHTML=`<p class="mut sm">${esc(PL[t.p].n)}</p><h2>${esc(t.goal)}</h2>
+<span class="badge ${ex?'warn':'ok'}">${ex?'Medium confidence (recalled baseline)':'High confidence'}</span>
+<div class="bar" role="img" aria-label="Timeline"><i class="z1" style="width:${fp}%"></i><i class="z2" style="width:${100-fp}%"></i><span class="pin" style="left:${Math.max(8,Math.min(pc,92))}%">You are here · wk ${t.weeks}</span></div>
+<div class="legend"><span>Too early to judge</span><span>Judgment window</span><span>Verdict · wk ${p.w}</span></div>
+<div class="ms">${ms.map((w,i)=>`<span class="${w<=t.weeks?'d':''}">${MS[i]}<br>wk ${w}</span>`).join('')}</div>
+<p style="margin-top:14px">${st}</p>
+${t.entry==='lapsed'&&t.weeks<p.from?`<p class="warn"><b>You stopped before week ${p.from}.</b> The product may not have had a fair chance.</p>`:''}
+<div class="stats"><div><b>${t.weeks}</b>weeks in</div><div><b>${last?last.days:t.days}/7</b>days used</div><div><b>${Math.abs(last?t.base-last.rating:0)}</b>points ${last&&last.rating>t.base?'worse':'better'}</div></div>
+${t.stop?`<p class="sm mut">You said you’d stop if: <b>${t.stop.toLowerCase()}</b>. We’ll remind you where you are on the timeline first.</p>`:''}
+<div class="row"><button data-a="chk">Log a check-in</button><button class="ghost" data-a="chk">It doesn’t feel like it’s working</button></div>
+<section><h3>Demo controls</h3><p class="sm mut">Fast-forward time to show the whole journey.</p><div class="row" style="margin-top:0"><button class="ghost" data-a="wk" data-v="-1">− 1 week</button><button class="ghost" data-a="wk" data-v="1">+ 1 week</button><button class="ghost" data-a="wk" data-v="4">+ 4 weeks</button></div></section>`}
+function chk(){const t=S.t,c=S.c,k=P[t.p];
+ $.innerHTML=`<h2>Check-in · week ${t.weeks}</h2><p class="mut sm">Takes about 30 seconds.</p>
+<label>Days you used it in the last 7</label>${rng('days',0,7,c.days,'S.c')}
+<label>How bothered are you today? (1 to 10, lower is better)</label>${rng('rating',1,10,c.rating,'S.c')}
+${k.sun?`<label>Sunscreen on exposed areas</label>${chips('c.sun',['Daily','Sometimes','Never'],c.sun)}`:''}
+${k.shv?`<label>Applied on freshly shaved or irritated skin?</label>${chips('c.shaved',[['true','Yes'],['false','No']],String(c.shaved))}`:''}
+${k.slp?`<label>Average sleep (hours)</label>${rng('sleep',4,10,c.sleep,'S.c')}`:''}
+<label>Started another product in the last 2 weeks?</label>${chips('c.other',[['true','Yes'],['false','No']],String(c.other))}
+<label>Any itching, burning, pain or spreading?</label>${chips('c.irr',[['true','Yes'],['false','No']],String(c.irr))}
+${k.kind==='v'&&t.measure!=='Rating'?`<label>Add this week’s photo <span class="mut sm">(same light, same angle)</span></label><input type="file" accept="image/*" onchange="pick(this)">${S.photos.length?`<p class="sm ok">${S.photos.length} photo(s) saved ✓</p>`:''}`:''}
+<div class="row"><button data-a="sub">Show me what’s going on</button><button class="ghost" data-a="dash">Cancel</button></div>`}
+function analyse(){const t=S.t,c=S.c,p=P[t.p],adh=c.days/7,imp=t.base-c.rating,R=[],B=[];
+ if(c.irr)return{v:'Pause and see a doctor',tone:'bad',R:[['Possible reaction','Itching, burning, pain or spreading should be checked by a doctor before you continue.']],N:['Stop using the product until reviewed','Book a Bodywise doctor consult (mock button)']};
+ if(t.weeks<p.from)R.push(['Too early to judge',`You’re at week ${t.weeks}. Results for this product usually need until about week ${p.from} to be judged fairly.`]);
+ if(adh<.7){B.push(1);R.push(['Usage gap',`You used it ${c.days} of the last 7 days. Under about 5 days a week, results are hard to see and harder to judge.`])}
+ if(p.sun&&c.sun!=='Daily'){B.push(1);R.push(['Routine conflict','Sun exposure without daily sunscreen can undo pigmentation progress, so the product can’t fairly be blamed yet.'])}
+ if(p.shv&&c.shaved){B.push(1);R.push(['Routine conflict','Applying on freshly shaved or irritated skin can cause stinging and uneven results. Wait before applying.'])}
+ if(p.slp&&c.sleep<6){B.push(1);R.push(['Lifestyle factor',`Averaging ${c.sleep} hours of sleep may matter more than any supplement for energy, recovery and how you feel.`])}
+ if(c.other){B.push(1);R.push(['Overlap','You started something else recently, so it’s hard to know which product is doing what. Consider staggering them.'])}
+ let v,tone,N;
+ if(t.weeks<p.from){v='Too early to tell';tone='info';N=['Keep using it as planned',`Next fair check at week ${p.from}`,'Take photos in the same light and angle']}
+ else if(imp>=2){v='Working';tone='ok';N=['Keep going and reorder before you run out','Maintain the habits that are helping']}
+ else if(B.length){v='Fix the blockers first';tone='warn';N=['Fix the items above for 4 weeks','Then log another check-in and we’ll re-judge']}
+ else if(t.weeks>=p.w){v='Not working for you';tone='bad';R.push(['Likely product fit','You used it consistently with no clear blockers and saw little change over a full trial.']);N=['Book a Bodywise doctor consult to review options (mock)','Retake the fit quiz to try a different product']}
+ else{v='Keep going';tone='info';R.push(['No clear change yet','You’re inside the judgment window with good habits, so give it until the trial ends.']);N=['Keep using it consistently',`Verdict at week ${p.w}`]}
+ return{v,tone,R,N,imp,adh}}
+function ver(){const r=S.res,t=S.t,conf=t.entry==='existing'||t.entry==='lapsed';const ph=S.photos;
+ $.innerHTML=`<p class="mut sm">Week ${t.weeks} · ${esc(PL[t.p].n)}</p><div class="verdict ${r.tone}">${r.v}</div>
+<span class="badge ${conf?'warn':'ok'}">${conf?'Medium confidence: recalled baseline':'High confidence'}</span>
+<section><h3>Why</h3><ol class="r">${r.R.map(x=>`<li><b>${x[0]}.</b> ${x[1]}</li>`).join('')}</ol></section>
+<section><h3>What to do next</h3><ol class="r">${r.N.map(x=>`<li>${x}</li>`).join('')}</ol></section>
+${ph.length>1?`<section><h3>Your photo timeline</h3><div class="ph"><figure><img src="${ph[0].src}" alt="First photo"><figcaption class="sm mut">Week ${ph[0].w}</figcaption></figure><figure><img src="${ph[ph.length-1].src}" alt="Latest photo"><figcaption class="sm mut">Week ${ph[ph.length-1].w}</figcaption></figure></div><p class="sm mut">Lighting changes how skin looks, so read this as a trend, not a measurement.</p></section>`:''}
+<div class="row"><button data-a="dash">Back to my timeline</button><button class="ghost" data-a="home">Start another trial</button></div>
+<p class="note">This is a progress tracker, not a diagnosis. Anything persistent, spreading or painful should go to a doctor.</p>`}
+render();
+</script></body></html>
