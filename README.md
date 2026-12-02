@@ -9,19 +9,15 @@ BeWiser is a responsive, single-page prototype for tracking a fair trial of a Be
 - Trial setup for new, current, or lapsed product use
 - Baseline and weekly check-ins, with optional photo tracking
 - A progress timeline and rule-based check-in summary
-- Responsive layout with light and dark theme support
+- Responsive layout with an editorial, photo-led landing page
 
 ## Run locally
 
-Open `index.html` in a modern browser. The app is a static HTML, CSS, and JavaScript prototype and does not require a build step or server.
+Open `index.html` in a modern browser. The app is a static HTML, CSS, and JavaScript prototype and does not require a build step or server. The landing-page hero uses the original image in `assets/bewiser-hero.jpg`.
 
 ## Deploy with GitHub Pages
 
-1. Push this repository to GitHub.
-2. In the repository, open **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select the `main` branch and `/ (root)`, then save.
-5. GitHub Pages will provide the published site URL in the Pages settings.
+The repository publishes from the `main` branch and root folder. Open **Settings → Pages** to view the live site and deployment status.
 
 ## Prototype notes
 
